@@ -1,14 +1,8 @@
 plugins {
     id 'java'
+    id 'application'
+    id 'checkstyle'
 }
-
-
-
-// Apply the java plugin to add support for Java
-apply plugin: 'java'
-apply plugin: 'application'
-apply plugin: 'checkstyle'
-
 
 group 'org.example'
 version '1.0-SNAPSHOT'
@@ -18,62 +12,38 @@ repositories {
 }
 
 dependencies {
-
     testImplementation 'org.testng:testng:6.9.10'
-
-    // https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java
     implementation 'org.seleniumhq.selenium:selenium-java:4.21.0'
-
 }
-
-buildDir = 'build'
 
 test {
     useTestNG() {
-        useDefaultListeners = true // generates the test report
         suites "src/test/resources/testng.xml"
-    }
-
-    afterSuite { desc, result ->
-            if (!desc.parent) {
-                println "\nTEST RESULT: ${result.resultType}"
-                println "TEST SUMMARY: RAN ${result.testCount} TESTS, " +
-                        "${result.successfulTestCount} SUCCEEDED, " +
-                        "${result.failedTestCount} FAILED, " +
-                        "${result.skippedTestCount} SKIPPED"
-            }
+        useDefaultListeners = true
     }
 
     testLogging {
-		events "PASSED", "SKIPPED", "FAILED", "STANDARD_OUT", "STANDARD_ERROR"
+        events "PASSED", "SKIPPED", "FAILED"
         exceptionFormat = 'full'
+        showStandardStreams = true
+    }
 
-        // Optionally do:
-        showStackTraces = true
-	}
-
-    testLogging.showStandardStreams = true
-    test.outputs.upToDateWhen {false}
-
+    outputs.upToDateWhen { false }
 }
 
-mainClassName = 'demo.App'
-
+/* ✅ CHECKSTYLE — THIS IS CRITICAL */
 checkstyle {
-    toolVersion = '8.45' // Check for the latest version compatible with your setup
-    config = rootProject.resources.text.fromFile('__CRIO__/checkstyle.xml')
+    toolVersion = '8.45'
+    configFile = file("${rootDir}/__CRIO__/checkstyle.xml")
     sourceSets = [sourceSets.test]
     ignoreFailures = true
 }
 
-tasks.withType(Checkstyle) {
+tasks.withType(Checkstyle).configureEach {
     reports {
-            xml.required = true
-            html.required = false
-        }
+        xml.required = true
+        html.required = false
+    }
 }
 
-test {
-    dependsOn assemble
-    mustRunAfter clean
-}
+mainClassName = 'demo.App'

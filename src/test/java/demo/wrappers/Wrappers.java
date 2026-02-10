@@ -1,6 +1,7 @@
 package demo.wrappers;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -16,4 +17,34 @@ public class Wrappers {
     /*
      * Write your selenium wrappers here
      */
+
+    public void sendkeys(WebElement ele, String key)
+    {
+        try {
+            ele.sendKeys(key);
+        } catch (Exception e) {
+            // TODO: handle exception
+            System.out.println(e);
+        }
+    }
+
+    public void clickAction(WebElement ele)
+    {
+        try {
+            ele.click();
+        } catch (Exception e) {
+            // TODO: handle exception
+            System.out.println(e);
+        }
+    }
+
+    public String localdate()
+    {
+        String Formatteddate=null;
+        LocalDate obj = LocalDate.now();
+        DateTimeFormatter myformatobj = DateTimeFormatter.ofPattern("MM/DD/YYYY");
+        Formatteddate = obj.format(myformatobj);
+        return Formatteddate;
+    }
+
 }
