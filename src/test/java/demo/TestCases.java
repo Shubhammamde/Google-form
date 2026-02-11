@@ -58,7 +58,7 @@ public class TestCases extends Wrappers {
     }
 
     @Test
-    public void testcase01() throws InterruptedException {
+    public void testCase01() throws InterruptedException {
         driver.get(
                 "https://docs.google.com/forms/d/e/1FAIpQLSep9LTMntH5YqIXa5nkiPKSs283kdwitBBhXWyZdAS-e4CxBQ/viewform?pli=1");
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
@@ -134,7 +134,7 @@ public class TestCases extends Wrappers {
         String Endtext = driver.findElement(By.xpath("//div[text()='Thanks for your response, Automation Wizard!']"))
                 .getText();
         System.out.println(Endtext);
-    }
+    } 
 
     @AfterTest
     public void endTest() {
