@@ -84,7 +84,7 @@ public class TestCases extends Wrappers {
                 option.click();
                 break;
             }
-        }
+        } 
 
         // Selecting skills checkboxes
         List<WebElement> parentele = driver.findElements(By.className("eBFwI"));
