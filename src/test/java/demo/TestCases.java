@@ -110,7 +110,7 @@ public class TestCases extends Wrappers {
         sendkeys(dateElement, date);
 
         // Selecting time
-        driver.findElement(By.xpath("//input[@aria-label='Hour']")).sendKeys("7");
+        driver.findElement(By.xpath("//input[@aria-label='Hour']")).sendKeys("07");
         driver.findElement(By.xpath("//input[@aria-label='Minute']")).sendKeys("30");
 
         // selection format dropdown on time
